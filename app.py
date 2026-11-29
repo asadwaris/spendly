@@ -1,6 +1,13 @@
 from flask import Flask, render_template
 
+# get_db is imported per the spec for upcoming routes; not used yet.
+from database.db import get_db, init_db, seed_db  # noqa: F401
+
 app = Flask(__name__)
+
+with app.app_context():
+    init_db()
+    seed_db()
 
 
 # ------------------------------------------------------------------ #
